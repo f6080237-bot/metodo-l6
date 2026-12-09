@@ -3,433 +3,371 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
-<title>Método L6</title>
-<meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Método L6 · Flor: manifestación con fundamento. Sesiones individuales para reprogramar el subconsciente.">
+<title>Método L6 · Links</title>
+<meta name="description" content="Método L6 · Flor: manifestación con fundamento. Comunidad, sesiones 1 a 1 y el reto de 21 días del dinero.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel+Decorative:wght@400;700&family=Cormorant+Garamond:ital,wght@0,400;0,500;1,400&display=swap">
 <style>
-/* Layout: una sola columna estrecha, como un grimorio; el ojo abre la página y todo desciende desde él. Tema oscuro único, a propósito. */
 :root {
-  --bg: #0a080b;          /* negro con sesgo ciruela */
-  --bg-raise: #17101c;    /* superficie elevada, apenas violeta */
-  --ink: #f3ebe4;         /* hueso */
-  --muted: #bba7c2;       /* malva */
-  --silver: #dccde6;      /* plata lila: el acento */
-  --wine: #7a1838;        /* burdeos */
-  --violet: #4e1878;      /* violeta intenso */
-  --line: rgba(214, 203, 224, 0.2);
-  --font-display: "Cormorant Garamond", "Garamond", "Times New Roman", serif;
-  --font-label: "Cinzel", "Trajan Pro", "Times New Roman", serif;
-  --font-body: "Spectral", "Georgia", serif;
-  --step--1: 0.82rem;
-  --step-0: 1.05rem;
-  --step-1: 1.3rem;
-  --step-2: 1.75rem;
-  --step-3: 2.4rem;
-  --step-4: clamp(3rem, 11vw, 5.6rem);
+  --negro: #050505;
+  --blanco: #f2efea;
+  --plata: #c9c6c1;
+  --gris: #8f8c88;
+  --linea: rgba(242, 239, 234, 0.32);
+  --font-display: "Cinzel Decorative", "Cinzel", "Times New Roman", serif;
+  --font-body: "Cormorant Garamond", "Garamond", "Georgia", serif;
   color-scheme: dark;
 }
 * { box-sizing: border-box; }
-html { scroll-behavior: smooth; }
+html, body { margin: 0; }
 body {
-  background: var(--bg);
-  background-color: var(--bg);
-  color: var(--ink);
+  min-height: 100vh;
+  background: radial-gradient(90% 60% at 50% 18%, #1a1a1a 0%, var(--negro) 60%) fixed, var(--negro);
+  color: var(--blanco);
   font-family: var(--font-body);
-  font-weight: 300;
-  font-size: var(--step-0);
-  line-height: 1.7;
+  font-size: 1.15rem;
+  line-height: 1.5;
+  overflow-x: hidden;
   -webkit-font-smoothing: antialiased;
 }
-body::after { /* bruma de fondo */
-  content: "";
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
+
+/* Fondo: estrellas que titilan, niebla y lucecitas que suben */
+#cielo { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
+.estrella { position: absolute; border-radius: 50%; background: var(--blanco); animation: titilar var(--t) ease-in-out infinite; animation-delay: var(--d); }
+@keyframes titilar { 0%, 100% { opacity: 0.1; transform: scale(0.7); } 50% { opacity: 0.9; transform: scale(1.1); } }
+.niebla { position: fixed; inset: -20%; z-index: 0; pointer-events: none; filter: blur(50px); opacity: 0.5;
   background:
-    radial-gradient(60vmax 40vmax at 50% -10%, rgba(140, 20, 60, 0.6), transparent 70%),
-    radial-gradient(45vmax 35vmax at 0% 65%, rgba(90, 25, 140, 0.35), transparent 70%),
-    radial-gradient(40vmax 30vmax at 100% 100%, rgba(140, 20, 60, 0.35), transparent 70%);
-  animation: bruma 18s ease-in-out infinite alternate;
-  z-index: 0;
-}
-@keyframes bruma {
-  from { transform: translate3d(0, 0, 0) scale(1); opacity: 0.85; }
-  to { transform: translate3d(0, -3%, 0) scale(1.08); opacity: 1; }
-}
-.btn-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 1rem; }
-.btn.alt { background: transparent; color: var(--silver); }
-.btn.alt:hover { background: var(--silver); color: var(--bg); }
-.hero .value { font-family: var(--font-display); font-size: var(--step-2); line-height: 1.25; max-width: 32rem; }
+    radial-gradient(30% 22% at 20% 35%, rgba(164, 108, 255, 0.13), transparent 70%),
+    radial-gradient(28% 20% at 80% 60%, rgba(255, 111, 216, 0.08), transparent 70%),
+    radial-gradient(25% 18% at 50% 95%, rgba(255, 210, 122, 0.07), transparent 70%);
+  animation: niebla 28s ease-in-out infinite alternate; }
+@keyframes niebla { from { transform: translate3d(-3%, 2%, 0) rotate(-3deg); } to { transform: translate3d(3%, -3%, 0) rotate(4deg); } }
+.luz { position: fixed; bottom: -10px; width: var(--s); height: var(--s); border-radius: 50%; background: var(--c); box-shadow: 0 0 10px 3px var(--c); z-index: 0; pointer-events: none; animation: subir var(--t) linear infinite; animation-delay: var(--d); opacity: 0; }
+@keyframes subir { 0% { transform: translate(0, 0); opacity: 0; } 10% { opacity: 0.9; } 50% { transform: translate(calc(var(--x) * 0.3), -55vh); } 100% { transform: translate(var(--x), -110vh); opacity: 0; } }
+
 .wrap {
-  position: relative;
-  z-index: 1;
-  max-width: 40rem;
-  margin: 0 auto;
-  padding-left: max(16px, env(safe-area-inset-left, 0px));
-  padding-right: max(16px, env(safe-area-inset-right, 0px));
+  position: relative; z-index: 1;
+  max-width: 27rem; margin: 0 auto;
+  padding: max(1.2rem, env(safe-area-inset-top, 0px)) max(18px, env(safe-area-inset-right, 0px)) 3rem max(18px, env(safe-area-inset-left, 0px));
+  display: flex; flex-direction: column; align-items: center; text-align: center; gap: 0.8rem;
 }
-section { padding-block: 4.5rem; border-top: 1px solid var(--line); }
-section:first-of-type { border-top: 0; }
-h1, h2, h3 { font-family: var(--font-display); font-weight: 300; text-wrap: balance; margin: 0; }
-h2 { font-size: var(--step-3); line-height: 1.1; }
-h3 { font-size: var(--step-1); font-weight: 500; }
-p { margin: 0; }
-a { color: var(--silver); }
-.label {
-  font-family: var(--font-label);
-  font-size: var(--step--1);
-  letter-spacing: 0.28em;
-  text-transform: uppercase;
-  color: var(--muted);
+
+/* El ojo alado */
+.emblema { width: min(360px, 96vw); height: auto; overflow: visible; filter: drop-shadow(0 0 16px rgba(255, 255, 255, 0.12)); }
+.pluma { fill: var(--negro); stroke: var(--blanco); stroke-width: 0.9; stroke-linejoin: round; }
+.barba { fill: none; stroke: var(--blanco); stroke-width: 0.45; opacity: 0.55; stroke-linecap: round; }
+.halo { transform-box: view-box; transform-origin: 250px 205px; animation: girar 60s linear infinite; }
+.halo2 { transform-box: view-box; transform-origin: 250px 205px; animation: girar 90s linear infinite reverse; }
+@keyframes girar { to { transform: rotate(360deg); } }
+.parpado { transform-box: view-box; transform-origin: 250px 205px; transition: transform 0.11s ease-in; }
+.emblema.cerrado .parpado { transform: scaleY(0.05); transition-duration: 0.09s; }
+.iris { transition: transform 0.9s cubic-bezier(0.25, 0.8, 0.3, 1); }
+.tornasol { animation: tornasol 9s ease-in-out infinite alternate; }
+@keyframes tornasol { from { filter: hue-rotate(-25deg) saturate(1.1); } to { filter: hue-rotate(40deg) saturate(1.3); } }
+.pupila { transform-box: view-box; transform-origin: 250px 205px; animation: dilatar 7s ease-in-out infinite; }
+@keyframes dilatar { 0%, 100% { transform: scale(1); } 50% { transform: scale(1.2); } }
+
+h1 { font-family: var(--font-display); font-weight: 700; font-size: 2.3rem; letter-spacing: 0.06em; margin: 0; color: var(--blanco);
+  text-shadow: 0 0 18px rgba(255, 255, 255, 0.3); }
+.tagline { font-style: italic; font-size: 1.3rem; color: var(--plata); margin: 0; }
+.divisor { display: flex; align-items: center; gap: 0.7rem; color: var(--plata); width: 70%; margin: 0.3rem 0; font-size: 0.8rem; letter-spacing: 0.4em; }
+.divisor::before, .divisor::after { content: ""; flex: 1; height: 1px; background: linear-gradient(90deg, transparent, var(--linea), transparent); }
+
+/* Las cartas */
+.cartas { width: 100%; display: flex; flex-direction: column; gap: 1rem; margin-top: 0.4rem; }
+/* Cada carta tiene su par de colores: --c1 y --c2 */
+.carta {
+  --c1: #a46cff; --c2: #ff6fd8;
+  position: relative; display: flex; align-items: center; gap: 1rem; text-align: left;
+  padding: 1.1rem 1.2rem; color: var(--blanco); text-decoration: none;
+  border: 1.5px solid transparent;
+  background:
+    linear-gradient(160deg, color-mix(in srgb, var(--c1) 16%, #0b0b0b), #070707 65%, color-mix(in srgb, var(--c2) 10%, #070707)) padding-box,
+    linear-gradient(90deg, var(--c1), var(--c2), var(--c1)) border-box;
+  background-size: 100% 100%, 300% 100%;
+  animation: brillo 8s linear infinite;
+  outline: 1px solid color-mix(in srgb, var(--c1) 30%, transparent); outline-offset: 4px;
+  border-radius: 8px;
+  box-shadow: 0 0 24px -6px color-mix(in srgb, var(--c1) 60%, transparent);
+  transition: transform 0.35s ease, box-shadow 0.35s ease;
 }
-.stack { display: flex; flex-direction: column; gap: 1.25rem; }
-.center { text-align: center; align-items: center; }
+@keyframes brillo { from { background-position: 0 0, 0% 0; } to { background-position: 0 0, 150% 0; } }
+.carta::before, .carta::after { content: "✦"; position: absolute; font-size: 0.65rem; }
+.carta::before { top: 6px; left: 8px; color: var(--c1); }
+.carta::after { bottom: 6px; right: 8px; color: var(--c2); }
+a.carta:hover, a.carta:focus-visible { transform: translateY(-3px); box-shadow: 0 0 36px -2px color-mix(in srgb, var(--c1) 70%, transparent), inset 0 0 24px color-mix(in srgb, var(--c2) 12%, transparent); }
+.carta .simbolo { flex: none; width: 48px; height: 48px; display: grid; place-items: center; border: 1px solid var(--c1); border-radius: 50%; color: var(--c1);
+  background: radial-gradient(circle, color-mix(in srgb, var(--c1) 28%, transparent), rgba(0, 0, 0, 0.6) 70%);
+  box-shadow: 0 0 14px color-mix(in srgb, var(--c1) 45%, transparent); }
+.carta .simbolo svg { width: 24px; height: 24px; filter: drop-shadow(0 0 4px var(--c1)); }
+.carta .texto { display: flex; flex-direction: column; gap: 0.15rem; min-width: 0; }
+.carta .nombre { font-family: var(--font-display); font-size: 1rem; letter-spacing: 0.05em; color: var(--c2);
+  background: linear-gradient(90deg, #fff 0%, var(--c1) 55%, var(--c2) 100%); -webkit-background-clip: text; background-clip: text; -webkit-text-fill-color: transparent; }
+.carta .desc { font-size: 1.05rem; color: #dcd8d2; line-height: 1.35; }
+.carta.comunidad { --c1: #a46cff; --c2: #ff6fd8; }
+.carta.sesion { --c1: #ff9fcf; --c2: #c9a7ff; }
+.carta.reto { --c1: #ffd27a; --c2: #b98aff; }
+.carta.principal { box-shadow: 0 0 30px -4px color-mix(in srgb, var(--c1) 70%, transparent); }
+.carta.pronto { opacity: 0.85; }
+.etiqueta { font-family: var(--font-display); font-size: 0.62rem; letter-spacing: 0.2em; text-transform: uppercase; color: var(--c2); }
+.divisor .r { color: #ff6fd8; } .divisor .a { color: #a46cff; } .divisor .o { color: #ffd27a; }
 
-/* Botones */
-.btn {
-  display: inline-flex;
-  align-items: center;
-  justify-content: center;
-  gap: 0.6em;
-  font-family: var(--font-label);
-  font-size: 0.95rem;
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  text-decoration: none;
-  color: var(--bg);
-  background: var(--silver);
-  padding: 1.05em 2.2em;
-  border: 1px solid var(--silver);
-  transition: background 0.3s, color 0.3s, box-shadow 0.3s;
-}
-.btn:hover { background: transparent; color: var(--silver); box-shadow: 0 0 40px rgba(200, 193, 204, 0.18); }
-.btn:focus-visible, .ghost:focus-visible, summary:focus-visible, .copy:focus-visible { outline: 1px solid var(--silver); outline-offset: 4px; }
-.ghost {
-  display: inline-block;
-  font-family: var(--font-label);
-  font-size: var(--step--1);
-  letter-spacing: 0.22em;
-  text-transform: uppercase;
-  color: var(--silver);
-  text-decoration: none;
-  border-bottom: 1px solid var(--line);
-  padding-bottom: 0.2em;
-}
-.ghost:hover { border-color: var(--silver); }
+.cierre { margin-top: 1.4rem; font-style: italic; font-size: 1.25rem; color: var(--blanco); }
+.firma { margin: 0; font-size: 0.95rem; color: var(--gris); letter-spacing: 0.08em; }
 
-/* Hero */
-.hero { padding-block: 3.5rem 4.5rem; }
-.eye { width: min(220px, 60vw); height: auto; color: var(--silver); }
-.eye .ring { transform-origin: 100px 60px; animation: spin 60s linear infinite; }
-.eye .lid { transform-origin: 100px 60px; animation: blink 9s ease-in-out infinite; }
-@keyframes spin { to { transform: rotate(360deg); } }
-@keyframes blink { 0%, 92%, 100% { transform: scaleY(1); } 95% { transform: scaleY(0.06); } }
-.hero h1 {
-  font-family: var(--font-label);
-  font-weight: 400;
-  font-size: var(--step-4);
-  letter-spacing: 0.14em;
-  line-height: 1;
-  margin-right: -0.14em;
-}
-.hero .tagline { font-family: var(--font-display); font-style: italic; font-size: var(--step-2); color: var(--silver); line-height: 1.2; }
-.hero .lede { max-width: 32rem; color: var(--ink); }
-.fineprint { font-size: var(--step--1); color: var(--muted); letter-spacing: 0.04em; }
-
-/* Taller gratis */
-.event {
-  border: 1px solid var(--line);
-  background: linear-gradient(180deg, rgba(74, 22, 38, 0.35), rgba(19, 16, 22, 0.6));
-  padding: 2.2rem 1.4rem;
-}
-.event .when { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.1; }
-.times { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.4rem 1.4rem; font-size: var(--step--1); color: var(--muted); font-variant-numeric: tabular-nums; }
-.times b { color: var(--ink); font-weight: 400; }
-
-/* Para quién */
-.two { display: grid; grid-template-columns: 1fr 1fr; gap: 2rem; }
-.two > div { min-width: 0; }
-ul.marks { list-style: none; padding: 0; margin: 0; display: flex; flex-direction: column; gap: 0.8rem; }
-ul.marks li { padding-left: 1.5rem; position: relative; }
-ul.marks li::before { content: "✦"; position: absolute; left: 0; color: var(--silver); font-size: 0.75em; top: 0.35em; }
-ul.marks.no li::before { content: "✕"; color: var(--muted); }
-ul.marks.no li { color: var(--muted); }
-
-/* Qué vas a encontrar */
-.main-offer { border-left: 1px solid var(--silver); padding-left: 1.4rem; }
-.main-offer .big { font-family: var(--font-display); font-size: var(--step-3); line-height: 1.05; }
-.offer-list { display: grid; grid-template-columns: repeat(3, 1fr); gap: 1.6rem; }
-.offer-list > div { min-width: 0; display: flex; flex-direction: column; gap: 0.4rem; }
-.offer-list p { font-size: 0.95rem; color: var(--muted); }
-
-/* Fundamento */
-.sources { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.6rem 1.6rem; font-family: var(--font-display); font-style: italic; font-size: var(--step-1); color: var(--silver); }
-
-/* Testimonios */
-.quotes { display: flex; flex-direction: column; gap: 2.8rem; }
-blockquote { margin: 0; display: flex; flex-direction: column; gap: 0.8rem; }
-blockquote p { font-family: var(--font-display); font-size: var(--step-1); line-height: 1.45; }
-blockquote p::before { content: "“"; color: var(--silver); }
-blockquote p::after { content: "”"; color: var(--silver); }
-blockquote footer { font-family: var(--font-label); font-size: 0.72rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
-
-.shots { columns: 2; column-gap: 1.2rem; }
-.shots figure { break-inside: avoid; margin: 0 0 1.2rem; display: flex; flex-direction: column; gap: 0.5rem; }
-.shots img { display: block; width: 100%; height: auto; border: 1px solid var(--line); box-shadow: 0 20px 50px rgba(0, 0, 0, 0.5); }
-.shots figcaption { font-family: var(--font-label); font-size: 0.68rem; letter-spacing: 0.24em; text-transform: uppercase; color: var(--muted); }
-@media (max-width: 620px) { .shots { columns: 1; } }
-
-/* Precio */
-.price { font-family: var(--font-display); font-size: clamp(3.4rem, 14vw, 5rem); line-height: 1; font-weight: 300; }
-.price small { font-size: 0.32em; color: var(--muted); letter-spacing: 0.06em; }
-
-/* Pasos */
-details { border: 1px solid var(--line); background: var(--bg-raise); }
-summary {
-  cursor: pointer;
-  list-style: none;
-  padding: 1.1rem 1.3rem;
-  font-family: var(--font-label);
-  font-size: 0.85rem;
-  letter-spacing: 0.18em;
-  text-transform: uppercase;
-  display: flex;
-  justify-content: space-between;
-  gap: 1rem;
-}
-summary::-webkit-details-marker { display: none; }
-summary::after { content: "+"; color: var(--silver); }
-details[open] summary::after { content: "−"; }
-details .inner { padding: 0 1.3rem 1.4rem; }
-ol.steps { margin: 0; padding-left: 1.3rem; display: flex; flex-direction: column; gap: 0.7rem; }
-ol.steps li::marker { font-family: var(--font-label); color: var(--silver); }
-
-/* Sesiones */
-.session-meta { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; font-size: 0.95rem; }
-.session-meta span { color: var(--muted); }
-.pay { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
-.pay > div { background: var(--bg-raise); padding: 1.4rem; min-width: 0; display: flex; flex-direction: column; gap: 0.7rem; }
-.alias { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
-.alias code { font-family: var(--font-label); font-size: 1.05rem; letter-spacing: 0.08em; color: var(--ink); user-select: all; }
-.copy {
-  font-family: var(--font-label);
-  font-size: 0.7rem;
-  letter-spacing: 0.2em;
-  text-transform: uppercase;
-  background: transparent;
-  color: var(--silver);
-  border: 1px solid var(--line);
-  padding: 0.45em 0.9em;
-  cursor: pointer;
-}
-.copy:hover { border-color: var(--silver); }
-.warning {
-  border: 1px solid var(--silver);
-  padding: 1.2rem 1.3rem;
-  font-size: 0.95rem;
-}
-.warning strong { font-family: var(--font-label); font-weight: 500; letter-spacing: 0.16em; font-size: 0.8rem; display: block; margin-bottom: 0.3rem; }
-
-/* Pie */
-.closing { padding-block: 4rem 5rem; }
-.closing .kybalion { font-family: var(--font-display); font-style: italic; font-size: var(--step-2); color: var(--silver); line-height: 1.25; }
-
-@media (max-width: 620px) {
-  section { padding-block: 3.5rem; }
-  .two, .offer-list, .pay { grid-template-columns: 1fr; }
-  .btn { width: 100%; }
-}
 @media (prefers-reduced-motion: reduce) {
-  .eye .ring, .eye .lid, body::after { animation: none; }
-  html { scroll-behavior: auto; }
-  .btn { transition: none; }
+  *, *::before, *::after { animation: none !important; transition: none !important; }
 }
+/* ===== Versión violeta y dorado ===== */
+:root { --negro: #0d0710; --blanco: #f6e3bb; --plata: #c99aa8; --gris: #bfa3b3; --linea: rgba(210, 171, 100, 0.35); }
+body { background: radial-gradient(120% 80% at 50% 0%, #2a1030 0%, #0d0710 55%) fixed, #0d0710; color: #f4e9dc; }
+.niebla { filter: blur(40px); opacity: 0.55;
+  background:
+    radial-gradient(35% 25% at 20% 30%, rgba(120, 30, 80, 0.55), transparent 70%),
+    radial-gradient(30% 22% at 80% 60%, rgba(70, 25, 110, 0.5), transparent 70%),
+    radial-gradient(25% 20% at 50% 90%, rgba(210, 150, 80, 0.18), transparent 70%); }
+.emblema { filter: drop-shadow(0 0 14px rgba(210, 171, 100, 0.35)); }
+.pluma { fill: #160a1a; stroke: #e9cf98; }
+.barba { stroke: #e9cf98; }
+h1 { color: #e9cf98; text-shadow: 0 0 18px rgba(233, 207, 152, 0.45), 0 0 2px rgba(233, 207, 152, 0.9); }
+.tagline { color: #c99aa8; }
+.divisor .r, .divisor .a, .divisor .o { color: #d2ab64; }
+.carta, .carta.comunidad, .carta.sesion, .carta.reto { --c1: #d2ab64; --c2: #e9cf98; }
+.carta {
+  background:
+    linear-gradient(160deg, rgba(74, 19, 48, 0.75), rgba(36, 16, 39, 0.92)) padding-box,
+    linear-gradient(90deg, rgba(210, 171, 100, 0.45), rgba(233, 207, 152, 0.95), rgba(210, 171, 100, 0.45)) border-box;
+  background-size: 100% 100%, 300% 100%;
+  border-width: 1px;
+  outline-color: rgba(210, 171, 100, 0.15);
+  box-shadow: none;
+}
+.carta.principal { box-shadow: 0 0 22px rgba(210, 171, 100, 0.25); border-width: 1.5px; }
+a.carta:hover, a.carta:focus-visible { box-shadow: 0 0 28px rgba(210, 171, 100, 0.3), inset 0 0 22px rgba(210, 171, 100, 0.08); outline-color: rgba(210, 171, 100, 0.4); }
+.carta .simbolo { border-color: rgba(210, 171, 100, 0.5); color: #d2ab64; background: rgba(13, 7, 16, 0.5); box-shadow: none; }
+.carta.principal .simbolo { background: radial-gradient(circle, rgba(233, 207, 152, 0.25), rgba(13, 7, 16, 0.5)); }
+.carta .simbolo svg { filter: none; }
+.carta .nombre { background: none; -webkit-text-fill-color: #e9cf98; color: #e9cf98; }
+.carta .desc { color: #bfa3b3; }
+.carta.pronto { opacity: 0.7; }
+.etiqueta { color: #c99aa8; }
+.cierre { color: #e9cf98; }
+.estrella { background: #f6e3bb; }
 </style>
+</head>
+<body>
+<div class="niebla" aria-hidden="true"></div>
+<div id="cielo" aria-hidden="true"></div>
 
-<div class="wrap">
-
-  <!-- HERO -->
-  <section class="hero stack center">
-    <svg class="eye" viewBox="0 0 200 120" role="img" aria-label="Un ojo abierto">
-      <g class="lid">
-        <path d="M8 60 C 50 8, 150 8, 192 60 C 150 112, 50 112, 8 60 Z" fill="none" stroke="currentColor" stroke-width="1"/>
-        <circle cx="100" cy="60" r="34" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.5"/>
-        <g class="ring">
-          <circle cx="100" cy="60" r="27" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="1.5 4"/>
+<main class="wrap">
+  <svg class="emblema" id="emblema" viewBox="0 35 500 315" role="img" aria-label="Un ojo con seis alas que mira">
+    <defs>
+      <clipPath id="almendra"><path d="M185 205 Q250 140 315 205 Q250 270 185 205 Z"/></clipPath>
+      <radialGradient id="irisColor" cx="50%" cy="50%" r="50%">
+        <stop offset="0%" stop-color="#3a1408"/>
+        <stop offset="40%" stop-color="#b5762f"/>
+        <stop offset="75%" stop-color="#e2b866"/>
+        <stop offset="100%" stop-color="#6b3a18"/>
+      </radialGradient>
+    </defs>
+    <g class="halo"><circle cx="250" cy="205" r="118" fill="none" stroke="#e9cf98" stroke-width="0.6" stroke-dasharray="1 5" opacity="0.5"/></g>
+    <g class="halo2"><circle cx="250" cy="205" r="128" fill="none" stroke="#e9cf98" stroke-width="0.4" stroke-dasharray="14 6 2 6" opacity="0.3"/></g>
+    <g id="alas"></g>
+    <g class="parpado">
+      <path d="M185 205 Q250 140 315 205 Q250 270 185 205 Z" fill="#160a1a"/>
+      <g clip-path="url(#almendra)">
+        <g class="iris" id="iris">
+          <g><circle cx="250" cy="205" r="25" fill="url(#irisColor)"/>
+          <g id="estrias" stroke="#f6e3bb" stroke-width="0.35" opacity="0.6"></g></g>
+          <circle cx="250" cy="205" r="13.5" fill="none" stroke="#ffd27a" stroke-width="1.1" stroke-dasharray="2 1.4" opacity="0.9" style="filter: drop-shadow(0 0 2px #ffd27a)"/>
+          <circle cx="250" cy="205" r="25" fill="none" stroke="#e9cf98" stroke-width="0.8"/>
+          <circle class="pupila" cx="250" cy="205" r="9.5" fill="#000"/>
+          <circle cx="243" cy="198" r="3.4" fill="#fff" opacity="0.95"/>
+          <circle cx="257" cy="211" r="1.4" fill="#fff" opacity="0.6"/>
         </g>
-        <circle cx="100" cy="60" r="19" fill="none" stroke="currentColor" stroke-width="0.6" opacity="0.7"/>
-        <circle cx="100" cy="60" r="10" fill="currentColor"/>
-        <circle cx="96" cy="56" r="2.2" fill="#0a080b"/>
       </g>
-      <line x1="100" y1="0" x2="100" y2="10" stroke="currentColor" stroke-width="0.6" opacity="0.5"/>
-      <line x1="100" y1="110" x2="100" y2="120" stroke="currentColor" stroke-width="0.6" opacity="0.5"/>
-    </svg>
-    <span class="label">Flor</span>
-    <h1>Método L6</h1>
-    <p class="tagline">Manifestación con fundamento.</p>
-    <p class="lede">No te falta fe. Te falta mecanismo. Te explico cómo funciona de verdad tu subconsciente (psicocibernética, sistema nervioso y conciencia), simple y aplicado a tu caso.</p>
-    <div class="btn-row">
-      <a class="btn" href="#sesiones">Sesiones 1 a 1</a>
+      <path d="M185 205 Q250 140 315 205" fill="none" stroke="#e9cf98" stroke-width="2" stroke-linecap="round"/>
+      <path d="M185 205 Q250 270 315 205" fill="none" stroke="#e9cf98" stroke-width="1.1" stroke-linecap="round" opacity="0.85"/>
+      <path d="M180 200 Q250 128 320 200" fill="none" stroke="#e9cf98" stroke-width="0.6" opacity="0.6"/>
+      <g id="pestanas" stroke="#e9cf98" stroke-width="1.3" stroke-linecap="round" fill="none"></g>
+    </g>
+  </svg>
+
+  <h1>Método L6</h1>
+  <p class="tagline">Manifestación con fundamento</p>
+  <div class="divisor" aria-hidden="true"><span class="r">✦</span><span class="a">✦</span><span class="o">✦</span></div>
+
+  <nav class="cartas" aria-label="Productos de Método L6">
+    <div class="carta principal comunidad" aria-disabled="true">
+      <span class="simbolo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M15 3a9 9 0 1 0 6 15.5A7.5 7.5 0 0 1 15 3z" fill="currentColor"/><path d="M19 4l.6 1.4L21 6l-1.4.6L19 8l-.6-1.4L17 6l1.4-.6z" fill="currentColor"/></svg>
+      </span>
+      <span class="texto">
+        <span class="etiqueta">Muy pronto</span>
+        <span class="nombre">Comunidad Método L6</span>
+        <span class="desc">Encuentros en vivo todos los meses y herramientas para practicar.</span>
+      </span>
     </div>
-    <p class="fineprint">Esto es un entrenamiento, no magia: funciona si lo practicás. Yo pongo el mecanismo; vos, la práctica.</p>
-  </section>
-
-  <!-- PARA QUIÉN -->
-  <section class="stack">
-    <span class="label">Antes de entrar</span>
-    <h2>Este espacio es para vos si…</h2>
-    <div class="two">
-      <div>
-        <ul class="marks">
-          <li>Leíste a Neville, afirmaste mil veces, "viviste en el deseo"… y tu realidad siguió igual.</li>
-          <li>Querés entender el mecanismo, no repetir fórmulas.</li>
-          <li>Querés más abundancia, sacarte creencias limitantes y desarrollar tu potencial.</li>
-          <li>Estás atravesando una crisis y sentís que es momento de cambiar la mirada.</li>
-        </ul>
-      </div>
-      <div>
-        <ul class="marks no">
-          <li>Buscás manifestar a una persona específica. Acá no trabajamos eso.</li>
-          <li>Esperás resultados sin práctica: esto es un entrenamiento.</li>
-        </ul>
-      </div>
+    <a class="carta sesion" href="sesiones.html">
+      <span class="simbolo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><path d="M12 2c1.8 2.4 3 4 3 5.8A3 3 0 0 1 12 11a3 3 0 0 1-3-3.2C9 6 10.2 4.4 12 2z" fill="currentColor"/><rect x="9" y="12" width="6" height="10" rx="1" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+      </span>
+      <span class="texto">
+        <span class="nombre">Sesión 1 a 1</span>
+        <span class="desc">Una sesión individual para trabajar lo tuyo, conmigo.</span>
+      </span>
+    </a>
+    <div class="carta pronto reto" aria-disabled="true">
+      <span class="simbolo" aria-hidden="true">
+        <svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8" fill="none" stroke="currentColor" stroke-width="1.2"/><circle cx="12" cy="12" r="5" fill="none" stroke="currentColor" stroke-width="0.8" stroke-dasharray="1.5 1.5"/><path d="M12 9v6M10 10.5c0-.8.9-1.3 2-1.3s2 .5 2 1.2-1 1-2 1.3-2 .6-2 1.4.9 1.3 2 1.3 2-.5 2-1.3" fill="none" stroke="currentColor" stroke-width="0.9"/></svg>
+      </span>
+      <span class="texto">
+        <span class="etiqueta">Muy pronto</span>
+        <span class="nombre">Reto de 21 días · El termostato del dinero</span>
+        <span class="desc">Descubrí, agrandá y sostené tu balde con el dinero.</span>
+      </span>
     </div>
-  </section>
+  </nav>
 
-  <!-- QUÉ VAS A LOGRAR -->
-  <section class="stack">
-    <span class="label">Qué cambia</span>
-    <h2>Lo que vas a notar en tu día a día.</h2>
-    <ul class="marks">
-      <li>Mirás tu cuenta con calma, sin ese nudo de siempre.</li>
-      <li>Decís tu precio sin culpa, y lo sostenés.</li>
-      <li>La plata deja de irse apenas entra.</li>
-      <li>Entendés por qué tu vida se repetía, y sabés qué hacer cuando vuelve el patrón.</li>
-    </ul>
-    <p>No es magia: es un entrenamiento. Yo te doy el mecanismo, las herramientas y el acompañamiento en vivo. Vos ponés la práctica.</p>
-    <a class="btn" href="#sesiones" style="align-self: center;">Quiero mi sesión</a>
-  </section>
-
-  <!-- TESTIMONIOS (subidos: la prueba va antes de la oferta) -->
-  <section class="stack">
-    <span class="label">Lo que me escriben</span>
-    <blockquote>
-      <p>Es la primera vez que algo me funciona tan rápido y fácil. Todo sucedió exactamente, hasta el banco donde me visualizaba estuvo libre.</p>
-      <footer>Sobre un parcial que le costó años aprobar</footer>
-    </blockquote>
-    <div class="shots">
-      <figure>
-        <img src="testimonios/parcial.jpg" width="640" height="775" alt="Mensaje: pude aprobar la materia que me costó años sacar, con tu técnica de visualización. Todo sucedió exactamente.">
-        <figcaption>El parcial</figcaption>
-      </figure>
-      <figure>
-        <img src="testimonios/viaje.jpg" width="640" height="1108" alt="Foto de una vista al mar desde un balcón, con el mensaje: vengo a dar testimonio de mi viaje a Estados Unidos. Todo lo que hice fue aplicar la visualización.">
-        <figcaption>Vivir del baile</figcaption>
-      </figure>
-      <figure>
-        <img src="testimonios/ps5.jpg" width="640" height="414" alt="Mensaje: visualicé la realidad donde tenía una PS5, teniendo 0 dólares, y en una semana mi papá me la regaló.">
-        <figcaption>Una visualización</figcaption>
-      </figure>
-    </div>
-    <p class="fineprint">Capturas reales de mensajes que recibí. Quité nombres y fotos para cuidar la privacidad de cada persona.</p>
-  </section>
-
-  <!-- FUNDAMENTO -->
-  <section class="stack center">
-    <span class="label">De dónde viene lo que enseño</span>
-    <h2>No es magia. Es mecanismo.</h2>
-    <p>Investigo y te explico por qué funciona lo que practicás. Con fundamento, manifestar deja de ser fe ciega y se vuelve confianza.</p>
-    <div class="sources">
-      <span>Psicocibernética</span>
-      <span>Joe Dispenza</span>
-      <span>Jacobo Grinberg</span>
-      <span>Transurfing</span>
-      <span>Principios herméticos</span>
-      <span>Un Curso de Milagros</span>
-    </div>
-  </section>
-
-  <!-- SESIONES 1 A 1 -->
-  <section class="stack" id="sesiones">
-    <span class="label">Uno a uno</span>
-    <h2>Sesiones individuales</h2>
-    <p>Vamos a mirar las limitaciones y creencias que pueden estar bloqueando tu potencial o tu manifestación. Te explico qué herramientas usar en tu caso, para que sepas por dónde empezar.</p>
-    <div class="session-meta">
-      <p><span>Duración</span> 40 minutos</p>
-      <p><span>Modalidad</span> videollamada de WhatsApp</p>
-      <p><span>Lugares</span> limitados</p>
-    </div>
-    <div class="pay">
-      <div>
-        <span class="label">Desde Argentina</span>
-        <p class="price" style="font-size: var(--step-3);">$40.000</p>
-        <p>Transferencia al alias:</p>
-        <div class="alias">
-          <code id="alias">flor.cuantica</code>
-          <button class="copy" id="copy-alias" type="button">Copiar</button>
-        </div>
-      </div>
-      <div>
-        <span class="label">Desde el exterior</span>
-        <p class="price" style="font-size: var(--step-3);">USD 40</p>
-        <p>Pago con PayPal:</p>
-        <a class="ghost" href="https://www.paypal.com/ncp/payment/HR7FXDSVJTPAU" target="_blank" rel="noopener">Pagar con PayPal →</a>
-      </div>
-    </div>
-    <p>Después del pago, enviá el comprobante por WhatsApp y te confirmo el día y la hora. La sesión se coordina dentro de los 7 días siguientes al pago.</p>
-    <p class="fineprint">Respondo de lunes a viernes, de 10 a 18 h (Argentina).</p>
-    <div class="warning">
-      <strong>Importante</strong>
-      Este WhatsApp es <em>únicamente</em> para enviar comprobantes de pago de las sesiones y coordinar tu sesión. No respondo consultas ni mensajes por otros temas.
-    </div>
-    <a class="ghost" href="https://wa.link/4g3qh7" target="_blank" rel="noopener">Enviar comprobante por WhatsApp →</a>
-    <p class="fineprint">La sesión es un espacio de acompañamiento y orientación. No reemplaza la ayuda médica ni psicológica.</p>
-  </section>
-
-  <!-- PREGUNTAS FRECUENTES -->
-  <section class="stack">
-    <span class="label">Preguntas frecuentes</span>
-    <details>
-      <summary>¿Me sirve si nunca manifesté nada?</summary>
-      <div class="inner"><p>Sí. Empezamos por entender cómo funciona tu subconsciente, así que no necesitás experiencia previa. Lo único que necesitás es ganas de practicar.</p></div>
-    </details>
-    <details>
-      <summary>¿Es terapia?</summary>
-      <div class="inner"><p>No. Es un espacio de aprendizaje y práctica para reprogramar creencias. No reemplaza la ayuda médica ni psicológica.</p></div>
-    </details>
-  </section>
-
-  <!-- CIERRE -->
-  <section class="closing stack center">
-    <p class="kybalion">Para toda causa hay un efecto.</p>
-    <p class="fineprint">Ley 6 del hermetismo: causa y efecto</p>
-    <p class="fineprint">Flor · Método L6</p>
-    <a class="btn" href="#sesiones">Quiero mi sesión</a>
-  </section>
-
-</div>
+  <p class="cierre">Para toda causa hay un efecto.</p>
+  <p class="firma">✦ Flor · Método L6 ✦</p>
+</main>
 
 <script>
-  document.querySelectorAll('button.copy').forEach(function (btn) {
-    btn.addEventListener('click', function () {
-      var code = btn.parentNode.querySelector('code');
-      var text = code.textContent;
-      function done() { btn.textContent = 'Copiado'; setTimeout(function () { btn.textContent = 'Copiar'; }, 1800); }
-      function fallback() {
-        var r = document.createRange();
-        r.selectNodeContents(code);
-        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
-        btn.textContent = 'Seleccionado';
-      }
-      try {
-        navigator.clipboard.writeText(text).then(done, fallback);
-      } catch (e) { fallback(); }
-    });
-  });
-</script>
+(() => {
+  const NS = "http://www.w3.org/2000/svg";
+  const reduce = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  const el = (tag, attrs, parent) => { const e = document.createElementNS(NS, tag); for (const k in attrs) e.setAttribute(k, attrs[k]); if (parent) parent.appendChild(e); return e; };
+  const f = (n) => n.toFixed(1);
+  const rad = (d) => (d * Math.PI) / 180;
 
+  // Una pluma: hoja alargada con su caño y barbas grabadas
+  function pluma(g, bx, by, ang, largo, ancho, curva) {
+    const dx = Math.cos(ang), dy = Math.sin(ang), px = -dy, py = dx;
+    const tx = bx + dx * largo + px * curva, ty = by + dy * largo + py * curva;
+    const mx = bx + dx * largo * 0.55 + px * curva * 0.4, my = by + dy * largo * 0.55 + py * curva * 0.4;
+    el("path", { class: "pluma", d: `M${f(bx)} ${f(by)} Q${f(mx + px * ancho)} ${f(my + py * ancho)} ${f(tx)} ${f(ty)} Q${f(mx - px * ancho)} ${f(my - py * ancho)} ${f(bx)} ${f(by)} Z` }, g);
+    let d = `M${f(bx)} ${f(by)} Q${f(mx)} ${f(my)} ${f(tx)} ${f(ty)}`;
+    const n = Math.max(2, Math.round(largo / 14));
+    for (let j = 1; j <= n; j++) {
+      const t = j / (n + 1);
+      const sx = bx + dx * largo * t + px * curva * t * t, sy = by + dy * largo * t + py * curva * t * t;
+      const t2 = Math.min(0.97, t + 0.13), perfil = Math.sin(Math.PI * t2) * ancho * 0.5;
+      for (const lado of [1, -1]) {
+        const ex = bx + dx * largo * t2 + px * (curva * t2 * t2 + lado * perfil), ey = by + dy * largo * t2 + py * (curva * t2 * t2 + lado * perfil);
+        d += ` M${f(sx)} ${f(sy)} L${f(ex)} ${f(ey)}`;
+      }
+    }
+    el("path", { class: "barba", d }, g);
+  }
+
+  // Un ala derecha, con su origen en (0,0): plumas largas, medianas y chicas
+  function ala(g, escala) {
+    const brazoAng = rad(-62), brazo = 46 * escala;
+    const capas = [
+      { n: 11, largoMax: 118, largoMin: 58, ancho: 10, desde: -78, hasta: 22, curva: 10 },
+      { n: 9, largoMax: 64, largoMin: 34, ancho: 9.5, desde: -72, hasta: 16, curva: 6 },
+      { n: 8, largoMax: 32, largoMin: 20, ancho: 7, desde: -66, hasta: 10, curva: 3 },
+    ];
+    for (const c of capas) {
+      for (let k = 0; k < c.n; k++) {
+        const u = k / (c.n - 1);
+        const b = brazo * (1 - u * 0.92);
+        const bx = Math.cos(brazoAng) * b, by = Math.sin(brazoAng) * b;
+        const ang = rad(c.desde + (c.hasta - c.desde) * u);
+        const largo = (c.largoMax - (c.largoMax - c.largoMin) * Math.pow(u, 0.8)) * escala;
+        pluma(g, bx, by, ang, largo, c.ancho * escala, c.curva * escala);
+      }
+    }
+  }
+
+  // Seis alas: arriba, al medio y abajo, a cada lado del ojo
+  const alas = document.getElementById("alas");
+  const pares = [
+    { x: 28, y: -22, giro: -18, escala: 1.0, ritmo: 5.5 },
+    { x: 34, y: 2, giro: 52, escala: 0.92, ritmo: 6.5 },
+    { x: 30, y: 22, giro: 100, escala: 0.82, ritmo: 6 },
+  ];
+  for (const p of pares) {
+    for (const lado of [1, -1]) {
+      const fuera = el("g", { transform: `translate(${250 + lado * p.x} ${205 + p.y}) scale(${lado} 1) rotate(${p.giro})` }, alas);
+      const dentro = el("g", {}, fuera);
+      ala(dentro, p.escala);
+      if (!reduce) el("animateTransform", { attributeName: "transform", type: "rotate", values: "0;-7;0", keyTimes: "0;0.5;1", calcMode: "spline", keySplines: "0.45 0 0.55 1;0.45 0 0.55 1", dur: `${p.ritmo}s`, repeatCount: "indefinite" }, dentro);
+    }
+  }
+  // Las alas de abajo van primero, para que las de arriba queden por encima
+  [...alas.children].reverse().forEach((g) => alas.appendChild(g));
+
+  // Estrías del iris
+  const estrias = document.getElementById("estrias");
+  for (let i = 0; i < 48; i++) {
+    const a = (i / 48) * Math.PI * 2, r1 = 11, r2 = i % 3 ? 22 : 24.5;
+    el("line", { x1: f(250 + Math.cos(a) * r1), y1: f(205 + Math.sin(a) * r1), x2: f(250 + Math.cos(a) * r2), y2: f(205 + Math.sin(a) * r2) }, estrias);
+  }
+
+  // Pestañas a lo largo del párpado de arriba (curva de 185,205 a 315,205 con control 250,140)
+  const pest = document.getElementById("pestanas");
+  for (let i = 1; i <= 11; i++) {
+    const t = i / 12, u = 1 - t;
+    const x = u * u * 185 + 2 * u * t * 250 + t * t * 315;
+    const y = u * u * 205 + 2 * u * t * 140 + t * t * 205;
+    const dx = 2 * u * 65 + 2 * t * 65, dy = 2 * u * -65 + 2 * t * 65;
+    const len = Math.hypot(dx, dy), nx = dy / len, ny = -dx / len;
+    const largo = 5 + Math.sin(t * Math.PI) * 6, curva = (t - 0.5) * 5;
+    el("path", { d: `M${f(x)} ${f(y)} q${f(nx * largo * 0.5 + curva)} ${f(ny * largo * 0.5)} ${f(nx * largo + curva * 1.6)} ${f(ny * largo)}` }, pest);
+  }
+
+  // Estrellas y lucecitas que suben
+  const cielo = document.getElementById("cielo");
+  for (let i = 0; i < 70; i++) {
+    const s = document.createElement("span");
+    const tam = Math.random() < 0.15 ? 2.5 : 1.4;
+    s.className = "estrella";
+    s.style.cssText = `left:${Math.random() * 100}%;top:${Math.random() * 100}%;width:${tam}px;height:${tam}px;--t:${3 + Math.random() * 5}s;--d:${-Math.random() * 6}s`;
+    cielo.appendChild(s);
+  }
+  const colores = ["#e9cf98", "#f6e3bb", "#d2ab64", "#fff8ea"];
+  for (let i = 0; i < 26; i++) {
+    const c = document.createElement("span");
+    c.className = "luz";
+    c.style.cssText = `--c:${colores[i % colores.length]};--s:${(2 + Math.random() * 2.5).toFixed(1)}px;left:${Math.random() * 100}%;--t:${10 + Math.random() * 12}s;--d:${-Math.random() * 20}s;--x:${(Math.random() - 0.5) * 120}px`;
+    document.body.appendChild(c);
+  }
+
+  if (reduce) return;
+
+  // El ojo mira: deambula solo y sigue el dedo o el mouse
+  const emblema = document.getElementById("emblema"), iris = document.getElementById("iris");
+  const mirar = (dx, dy) => { iris.style.transform = `translate(${dx}px, ${dy}px)`; };
+  let ultimoToque = 0;
+  const deambular = () => {
+    if (Date.now() - ultimoToque > 2500) {
+      const quieto = Math.random() < 0.3;
+      mirar(quieto ? 0 : (Math.random() - 0.5) * 30, quieto ? 0 : (Math.random() - 0.5) * 12);
+    }
+    setTimeout(deambular, 1400 + Math.random() * 2600);
+  };
+  deambular();
+  addEventListener("pointermove", (e) => {
+    ultimoToque = Date.now();
+    const r = emblema.getBoundingClientRect();
+    const cx = r.left + r.width / 2, cy = r.top + r.height * (170 / 315);
+    const ang = Math.atan2(e.clientY - cy, e.clientX - cx);
+    const dist = Math.min(1, Math.hypot(e.clientX - cx, e.clientY - cy) / 300);
+    mirar(Math.cos(ang) * 15 * dist, Math.sin(ang) * 7 * dist);
+  });
+
+  // Parpadeo natural, a veces doble
+  const parpadear = () => {
+    emblema.classList.add("cerrado");
+    setTimeout(() => emblema.classList.remove("cerrado"), 130);
+    if (Math.random() < 0.25) setTimeout(() => { emblema.classList.add("cerrado"); setTimeout(() => emblema.classList.remove("cerrado"), 120); }, 320);
+    setTimeout(parpadear, 2500 + Math.random() * 5000);
+  };
+  setTimeout(parpadear, 1800);
+})();
+</script>
+</body>
 </html>
