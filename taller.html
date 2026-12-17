@@ -184,6 +184,11 @@ a.carta:hover, a.carta:focus-visible { box-shadow: 0 0 28px rgba(210, 171, 100, 
 @media (max-width: 380px) { .precios { grid-template-columns: 1fr; } }
 .destacado { font-size: 1.15rem; color: #f6e3bb; font-style: italic; }
 .panel strong { color: #e9cf98; font-weight: 600; }
+.dato { font-size: 0.95rem; color: #bfa3b3; }
+.alias.grande { justify-content: space-between; }
+.alias.grande code { font-family: inherit; font-size: 1.5rem; }
+.alias.grande .copiar { font-size: 1.05rem; padding: 0.45rem 1.1rem; }
+.titular { font-size: 1.25rem; color: #f6e3bb; }
 </style>
 </head>
 <body>
@@ -287,7 +292,12 @@ a.carta:hover, a.carta:focus-visible { box-shadow: 0 0 28px rgba(210, 171, 100, 
     document.body.appendChild(c);
   }
   document.querySelectorAll("[data-copiar]").forEach((b) => b.addEventListener("click", async () => {
-    try { await navigator.clipboard.writeText(b.dataset.copiar); b.textContent = "Copiado"; setTimeout(() => (b.textContent = "Copiar"), 1800); } catch (e) {}
+    let ok = false;
+    try { await navigator.clipboard.writeText(b.dataset.copiar); ok = true; } catch (e) {
+      const t = document.createElement("textarea"); t.value = b.dataset.copiar; t.readOnly = true; t.style.cssText = "position:fixed;opacity:0"; document.body.appendChild(t); t.select(); t.setSelectionRange(0, 99);
+      try { ok = document.execCommand("copy"); } catch (e2) {} t.remove();
+    }
+    if (ok) { b.textContent = "Copiado"; setTimeout(() => (b.textContent = "Copiar"), 1800); }
   }));
 })();
 </script>
