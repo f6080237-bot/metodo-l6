@@ -6,7 +6,7 @@
 <style>body{margin:0}img{max-width:100%}[hidden]{display:none!important}:root{padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}</style>
 <title>Método L6</title>
 <meta name="claude:viewport-fit-sides" content="cover">
-<meta name="description" content="Método L6 · Flor: manifestación con fundamento. Sesiones individuales para reprogramar el subconsciente.">
+<meta name="description" content="Método L6 · Flor: manifestación con fundamento. Mentoría 1 a 1 mensual para reprogramar el subconsciente.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500&family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,300;1,400&family=Spectral:ital,wght@0,300;0,400;1,300&display=swap">
@@ -213,6 +213,9 @@ ol.steps li::marker { font-family: var(--font-label); color: var(--silver); }
 .session-meta span { color: var(--muted); }
 .pay { display: grid; grid-template-columns: 1fr 1fr; gap: 1px; background: var(--line); border: 1px solid var(--line); }
 .pay > div { background: var(--bg-raise); padding: 1.4rem; min-width: 0; display: flex; flex-direction: column; gap: 0.7rem; }
+.solo-cerrada { display: none; }
+.mentoria-cerrada .solo-cerrada { display: block; }
+.mentoria-cerrada .solo-abierta { display: none; }
 .alias { display: flex; align-items: center; gap: 0.8rem; flex-wrap: wrap; }
 .alias code { font-family: var(--font-label); font-size: 1.05rem; letter-spacing: 0.08em; color: var(--ink); user-select: all; }
 .copy {
@@ -273,7 +276,7 @@ ol.steps li::marker { font-family: var(--font-label); color: var(--silver); }
     <p class="tagline">Manifestación con fundamento.</p>
     <p class="lede">No te falta fe. Te falta mecanismo. Te explico cómo funciona de verdad tu subconsciente (psicocibernética, sistema nervioso y conciencia), simple y aplicado a tu caso.</p>
     <div class="btn-row">
-      <a class="btn" href="#sesiones">Sesiones 1 a 1</a>
+      <a class="btn" href="#mentoria">Mentoría mensual</a>
     </div>
     <p class="fineprint">Esto es un entrenamiento, no magia: funciona si lo practicás. Yo pongo el mecanismo; vos, la práctica.</p>
   </section>
@@ -311,7 +314,7 @@ ol.steps li::marker { font-family: var(--font-label); color: var(--silver); }
       <li>Entendés por qué tu vida se repetía, y sabés qué hacer cuando vuelve el patrón.</li>
     </ul>
     <p>No es magia: es un entrenamiento. Yo te doy el mecanismo, las herramientas y el acompañamiento en vivo. Vos ponés la práctica.</p>
-    <a class="btn" href="#sesiones" style="align-self: center;">Quiero mi sesión</a>
+    <a class="btn" href="#mentoria" style="align-self: center;">Quiero mi mentoría</a>
   </section>
 
   <!-- TESTIMONIOS (subidos: la prueba va antes de la oferta) -->
@@ -353,39 +356,8 @@ ol.steps li::marker { font-family: var(--font-label); color: var(--silver); }
     </div>
   </section>
 
-  <!-- SESIONES 1 A 1 -->
-  <section class="stack" id="sesiones">
-    <span class="label">Uno a uno</span>
-    <h2>Sesiones individuales</h2>
-    <p>Vamos a mirar las limitaciones y creencias que pueden estar bloqueando tu potencial o tu manifestación. Te explico qué herramientas usar en tu caso, para que sepas por dónde empezar.</p>
-    <div class="session-meta">
-      <p><span>Duración</span> 45 minutos</p>
-      <p><span>Modalidad</span> videollamada de WhatsApp</p>
-      <p><span>Lugares</span> limitados</p>
-    </div>
-    <div class="pay">
-      <div>
-        <span class="label">Desde Argentina</span>
-        <p class="price" style="font-size: var(--step-3);">$45.000</p>
-        <p>Transferencia al alias:</p>
-        <div class="alias">
-          <code>flor.cuantica</code>
-          <button class="copy" type="button">Copiar</button>
-        </div>
-      </div>
-      <div>
-        <span class="label">Desde el exterior</span>
-        <p class="price" style="font-size: var(--step-3);">USD 44</p>
-        <p>Con PayPal: escribime por WhatsApp y te paso el link de pago.</p>
-      </div>
-    </div>
-    <p>Después del pago, mandame el comprobante por WhatsApp y coordinamos el día y la hora. La sesión es una llamada de WhatsApp.</p>
-    <a class="btn" href="https://wa.me/5491140978844?text=Hola%20Flor%2C%20quiero%20una%20sesi%C3%B3n%201%20a%201%2C%20te%20mando%20el%20comprobante" target="_blank" rel="noopener">Enviar comprobante por WhatsApp →</a>
-    <p class="fineprint">La sesión es un espacio de acompañamiento y orientación. No reemplaza la ayuda médica ni psicológica.</p>
-  </section>
-
   <!-- MENTORIA 1 A 1 MENSUAL -->
-  <section class="stack" id="mentoria">
+  <section class="stack mentoria-cerrada" id="mentoria">
     <span class="label">Un mes conmigo</span>
     <h2>Mentoría 1 a 1 mensual</h2>
     <p>4 encuentros de mentoría de mentalidad y metafísica para lograr objetivos concretos. Nos vemos una vez por semana durante un mes y vamos trabajando tu objetivo paso a paso.</p>
@@ -394,6 +366,8 @@ ol.steps li::marker { font-family: var(--font-label); color: var(--silver); }
       <p><span>Duración</span> 45 minutos cada uno</p>
       <p><span>Modalidad</span> videollamada de WhatsApp</p>
     </div>
+    <p class="solo-cerrada price" style="font-size: var(--step-2); text-align:center;">Abre del 1 al 15 de cada mes.</p>
+    <div class="solo-abierta stack">
     <div class="pay">
       <div>
         <span class="label">Desde Argentina</span>
@@ -412,6 +386,7 @@ ol.steps li::marker { font-family: var(--font-label); color: var(--silver); }
     </div>
     <p>Después del pago, mandame el comprobante por WhatsApp y coordinamos las 4 fechas.</p>
     <a class="btn" href="https://wa.me/5491140978844?text=Hola%20Flor%2C%20quiero%20la%20mentor%C3%ADa%20mensual%2C%20te%20mando%20el%20comprobante" target="_blank" rel="noopener">Enviar comprobante por WhatsApp →</a>
+    </div>
     <p class="fineprint">La mentoría es un espacio de acompañamiento y orientación. No reemplaza la ayuda médica ni psicológica.</p>
   </section>
 
@@ -433,7 +408,7 @@ ol.steps li::marker { font-family: var(--font-label); color: var(--silver); }
     <p class="kybalion">Para toda causa hay un efecto.</p>
     <p class="fineprint">Ley 6 del hermetismo: causa y efecto</p>
     <p class="fineprint">Flor · Método L6</p>
-    <a class="btn" href="#sesiones">Quiero mi sesión</a>
+    <a class="btn" href="#mentoria">Quiero mi mentoría</a>
   </section>
 
 </div>
